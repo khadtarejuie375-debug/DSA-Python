@@ -19,6 +19,25 @@ class LinkedList:
             temp.next = new_node #appending new_node
             new_node.next = self.head #last node next is copied back into head (bcoz of Circular linkedlist)
 
+# Insertion operations : 
+    def insert(self, new_node, pos):
+        if pos == 1:     # inserting node at first position
+            temp = self.head
+            while(temp.next != self.head): #find last node
+              temp = temp.next
+            new_node.next = self.head
+            self.head = new_node
+            return
+        else:       #inserting from 2nd to last position
+            p = 1
+            temp = self.head
+            while(p != pos-1):
+                temp = temp.next
+                p+=1
+            new_node.next = temp.next
+            temp.next = new_node
+            return
+
     def del_node(self,value):
       	temp = self.head
 		if temp is None:
